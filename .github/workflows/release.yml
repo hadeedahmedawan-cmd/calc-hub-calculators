@@ -1,0 +1,29 @@
+name: Build Release ZIP
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package clean WordPress plugin ZIP
+        run: |
+          mkdir -p /tmp/pkg/calc-hub-calculators
+          cp calc-hub-calculators.php readme.txt block.json /tmp/pkg/calc-hub-calculators/
+          cp -r assets includes /tmp/pkg/calc-hub-calculators/
+          cd /tmp/pkg
+          zip -r "${{ github.workspace }}/calc-hub-calculators.zip" calc-hub-calculators -x "*/.*"
+
+      - name: Upload ZIP to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" calc-hub-calculators.zip --clobber
