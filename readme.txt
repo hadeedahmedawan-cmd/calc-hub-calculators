@@ -1,5 +1,5 @@
 === CalcHub Embeddable Calculators ===
-Contributors: YOUR_WP_ORG_USERNAME
+Contributors: hadeedawan
 Tags: calculator, mortgage calculator, loan calculator, bmi calculator, unit converter
 Requires at least: 6.0
 Tested up to: 7.2
